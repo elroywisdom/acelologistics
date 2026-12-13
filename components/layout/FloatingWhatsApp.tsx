@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { usePathname } from "next/navigation";
 import { ACELO_WHATSAPP_NUMBER } from "@/lib/booking";
 import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 
@@ -9,6 +12,13 @@ interface FloatingWhatsAppProps {
 export function FloatingWhatsApp({
   message = "Hello Acelo Logistics HQ, I would like to make an inquiry.",
 }: FloatingWhatsAppProps) {
+  const pathname = usePathname();
+
+  // /scan has its own campaign-tagged WhatsApp CTAs and one-handed mobile UI.
+  if (pathname?.startsWith("/scan")) {
+    return null;
+  }
+
   const whatsappUrl = `https://wa.me/${ACELO_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   return (

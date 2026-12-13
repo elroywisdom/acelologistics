@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 
@@ -21,6 +22,7 @@ const geistBold = localFont({
   variable: "--font-geist-bold-local",
   display: "swap",
   weight: "700",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <FloatingWhatsApp />
+        <Analytics />
       </body>
     </html>
   );
